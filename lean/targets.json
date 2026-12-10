@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-121355-E1D2-hanna-a395835-first-negative-coefficient-infinitude",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each natural number $n\\ge 2$, consider the integral formal power series $F_n(x)\\in\\mathbb{Z}[[x]]$ defined by\n$$\nF_n(x)=1+xF_n(x)^2-x^nF_n(x)^{2n}.\n$$\nWhen it exists, let $M(n)$ be the least nonnegative integer $m$ for which $[x^m]F_n(x)<0$. Set $a(n)=M(n)$ for $n=2,3,\\ldots$, stopping the sequence at the first parameter for which no such index exists.\n\nProve or disprove Hanna’s conjecture that OEIS A395835 has infinitely many terms. Thus every parameter $n\\ge 2$ must admit a first strictly negative coefficient, and every finite prefix must be defined.",
+          "title": "Hanna’s first-negative-coefficient infinitude conjecture (OEIS A395835)",
+          "value": "The conjecture asks whether the cancellation term in a Catalan-like algebraic generating series eventually produces a negative coefficient for every parameter, making the first such coefficient index available indefinitely."
+        },
+        "zh": {
+          "statement": "对每个自然数 $n\\ge 2$，考虑由下式确定的整系数形式幂级数 $F_n(x)\\in\\mathbb{Z}[[x]]$：\n$$\nF_n(x)=1+xF_n(x)^2-x^nF_n(x)^{2n}.\n$$\n若存在使 $[x^m]F_n(x)<0$ 的非负整数 $m$，以其中最小者为 $M(n)$。从 $n=2$ 开始令 $a(n)=M(n)$，遇到首个不存在此类指标的参数时，数列即停止。\n\n证明或否证 Hanna 的猜想：OEIS A395835 有无限多项。也就是说，每个 $n\\ge 2$ 都应存在首个严格为负的系数，且每段有限前缀均有定义。",
+          "title": "Hanna 的首个负系数指标数列无限性猜想（OEIS A395835）",
+          "value": "该猜想询问类卡特兰代数生成级数中的相消项是否对所有参数都最终产生负系数，因而使首个负系数的指标数列可以无限延续。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Paul D. Hanna"
+        ],
+        "locator": "OEIS A395835, COMMENTS, first sentence: “Conjecture: this sequence is infinite.” NAME gives the defining equation and stopping rule, OFFSET is 2,1, and AUTHOR credits Paul D. Hanna, May 14 2026. Revision 48 is recorded in the TrureTuring archive.",
+        "path": "README.md",
+        "prior_credit": "Paul D. Hanna is credited in the OEIS author line dated May 14 2026. TrureTuring records the full formal resolution of the infinitude conjecture in D5.S3.Analytic.AlgebraicSeries.HannaA3958Infinitude.A395835.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The fixed module also establishes the equivalent infinitude assertions for the three companion readouts.",
+        "revision": "6fbca961eb683cdfc050cc2b791316fe2c5d5edd",
+        "sha256": "20eb8eddb1286955f445006a480935e7d3864d5ff370025149fdc11a882aa025"
+      },
+      "state": "preparing",
+      "target_digest": "c8169aeeff6f273f1febdded32911f587a617d1cc9548976eec4ce61e02308d0"
+    }
+  }
 }
