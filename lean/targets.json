@@ -24,6 +24,30 @@
           "value": "该猜想询问类卡特兰代数生成级数中的相消项是否对所有参数都最终产生负系数，因而使首个负系数的指标数列可以无限延续。"
         }
       },
+      "review": {
+        "boundary_cases": "Parameters zero and one are outside the term domain. Degree zero is included but its coefficient is one. A failure at two yields an empty domain, and any later first failure leaves only a finite prefix.",
+        "correspondence": {
+          "conclusion": "The set of indices n of defined terms is infinite. Since the domain starts at two and has no restart after a missing term, this is equivalent to existence of a first negative coefficient for each natural n at least two.",
+          "correspondence": "The Lean SeriesEquation, DefinedThrough and Term definitions express the equation, inclusive stopping prefix and natural least-degree readout with an integer cast. The top-level Set.Infinite takes the domain of that term predicate.",
+          "definitions": "The series is the unique integral formal solution of the displayed equation for n at least two. M(n) is the least degree with a strictly negative coefficient. The readout at n is M(n) when the whole prefix through n is available.",
+          "hypotheses": "The parameter n and coefficient degree m are natural, with n at least two. All coefficient arithmetic is integral and all series operations are formal. The constant coefficient one follows from the equation.",
+          "reviewer": "site-review-0OuFHVJQoS-8WxCA4I3aCe76jhG4eBvjK9im_Tc_Fiw",
+          "scope": "The registration covers A395835 infinite length. The companion coefficient and difference readouts, asymptotics, and the multiplicity of negative coefficients at a fixed parameter are outside this frozen target.",
+          "source_statement": "The primary text is Paul D. Hanna’s OEIS A395835, with revision 48 recorded in the archive. COMMENTS reads “Conjecture: this sequence is infinite.” NAME supplies the equation, first-negative readout and stopping rule, and OFFSET gives 2,1."
+        },
+        "dependencies": "The target imports Mathlib for formal series over ℤ, natural order and Set.Infinite. The later proof may cite the fixed TrureTuring result, whose statement unfolds to the frozen proposition after renaming the local definitions.",
+        "domains": "The variable X is the indeterminate of PowerSeries ℤ. The parameter, prefix endpoint and least degree are natural numbers, while coefficients and the displayed sequence readout are integers.",
+        "evidence": {
+          "audit_sha256": "28c084b873e1d75faa02711d3364a531ba7b4359996a077e2b2a393f9ae1dc83",
+          "owner_pull_request": 1,
+          "proposal_sha256": "749ca38c6f6cbe3945e22f527a5637732039cec186f6d2b742e60ea68d94c43a"
+        },
+        "nonvacuity": "Hanna’s explicit n = 2 example yields M(2) = 3, while the series equation determines its formal coefficients recursively. Arbitrarily long defined prefixes still require negative-coefficient witnesses at each admissible parameter.",
+        "preparer": "site-publication-6fbca961eb683cdfc050cc2b791316fe2c5d5edd",
+        "reviewer": "site-review-0OuFHVJQoS-8WxCA4I3aCe76jhG4eBvjK9im_Tc_Fiw",
+        "source_sha256": "20eb8eddb1286955f445006a480935e7d3864d5ff370025149fdc11a882aa025",
+        "target_digest": "c8169aeeff6f273f1febdded32911f587a617d1cc9548976eec4ce61e02308d0"
+      },
       "source": {
         "authors": [
           "Paul D. Hanna"
@@ -34,7 +58,7 @@
         "revision": "6fbca961eb683cdfc050cc2b791316fe2c5d5edd",
         "sha256": "20eb8eddb1286955f445006a480935e7d3864d5ff370025149fdc11a882aa025"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c8169aeeff6f273f1febdded32911f587a617d1cc9548976eec4ce61e02308d0"
     }
   }

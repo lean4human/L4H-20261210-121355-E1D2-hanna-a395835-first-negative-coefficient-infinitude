@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each natural number $n\\ge 2$, consider the integral formal power series $F_n(x)\\in\\mathbb{Z}[[x]]$ defined by\n$$\nF_n(x)=1+xF_n(x)^2-x^nF_n(x)^{2n}.\n$$",
+      "id": "formal-series",
+      "lean_fragment": "def hannaA395835SeriesEquation (n : ℕ) (F : PowerSeries ℤ) : Prop :=\n  F = 1 + PowerSeries.X * F ^ 2 - PowerSeries.X ^ n * F ^ (2 * n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "When it exists, let $M(n)$ be the least nonnegative integer $m$ for which $[x^m]F_n(x)<0$.",
+      "id": "first-negative",
+      "lean_fragment": "(IsLeast {m : ℕ | PowerSeries.coeff m F < 0} M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Set $a(n)=M(n)$ for $n=2,3,\\ldots$,",
+      "id": "index-readout",
+      "lean_fragment": "∃ (F : PowerSeries ℤ) (M : ℕ), hannaA395835SeriesEquation n F ∧\n      (IsLeast {m : ℕ | PowerSeries.coeff m F < 0} M) ∧ a = (M : ℤ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "stopping the sequence at the first parameter for which no such index exists.",
+      "id": "stopping-prefix",
+      "lean_fragment": "def hannaA395835DefinedThrough (N : ℕ) : Prop :=\n  ∀ n : ℕ, 2 ≤ n → n ≤ N →\n    ∃ F : PowerSeries ℤ, hannaA395835SeriesEquation n F ∧\n      ∃ M : ℕ, (IsLeast {m : ℕ | PowerSeries.coeff m F < 0} M)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove Hanna’s conjecture that OEIS A395835 has infinitely many terms. Thus every parameter $n\\ge 2$ must admit a first strictly negative coefficient, and every finite prefix must be defined.",
+      "id": "infinite-defined-domain",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  Set.Infinite {n : ℕ | ∃ a : ℤ, hannaA395835Term n a}",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6fbca961eb683cdfc050cc2b791316fe2c5d5edd",
+  "reading": {
+    "en": {
+      "contribution": "The target records the literal formal series equation, the least degree of strict negativity, and the inclusive stopping prefix. It states infinitude of the resulting index set, equivalent to the existence of a negative coefficient for each permitted parameter.",
+      "credit": "Paul D. Hanna is credited in the OEIS author line dated May 14, 2026. The conjecture is in A395835 COMMENTS. TrureTuring supplies the later formal proof at its fixed A395835.result declaration.",
+      "motivation": "The Catalan-like defining equation of A395835 adds a negative term of parameter-dependent degree. The question is whether its integer coefficients become negative at some degree for every parameter from two onward.",
+      "statement": "For each natural number $n\\ge 2$, consider the integral formal power series $F_n(x)\\in\\mathbb{Z}[[x]]$ defined by\n$$\nF_n(x)=1+xF_n(x)^2-x^nF_n(x)^{2n}.\n$$\nWhen it exists, let $M(n)$ be the least nonnegative integer $m$ for which $[x^m]F_n(x)<0$. Set $a(n)=M(n)$ for $n=2,3,\\ldots$, stopping the sequence at the first parameter for which no such index exists.\n\nProve or disprove Hanna’s conjecture that OEIS A395835 has infinitely many terms. Thus every parameter $n\\ge 2$ must admit a first strictly negative coefficient, and every finite prefix must be defined.",
+      "title": "Hanna’s first-negative-coefficient infinitude conjecture (OEIS A395835)"
+    },
+    "zh": {
+      "contribution": "目标保留形式级数等式、首个严格负系数的最小次数，以及遇到首次失败即停止的连续前缀。目标要求有定义的下标集合无限，等价于每个允许的参数都有负系数。",
+      "credit": "OEIS A395835 的 AUTHOR 栏署名 Paul D. Hanna，日期为 2026 年 5 月 14 日。猜想见 COMMENTS 栏。TrureTuring 的固定声明 A395835.result 给出其后的形式化证明。",
+      "motivation": "A395835 的类卡特兰定义式含有一个次数随参数变化的相消项。猜想询问从二开始的每个参数所对应的整系数形式幂级数是否都会出现负系数。",
+      "statement": "对每个自然数 $n\\ge 2$，考虑由下式确定的整系数形式幂级数 $F_n(x)\\in\\mathbb{Z}[[x]]$：\n$$\nF_n(x)=1+xF_n(x)^2-x^nF_n(x)^{2n}.\n$$\n若存在使 $[x^m]F_n(x)<0$ 的非负整数 $m$，以其中最小者为 $M(n)$。从 $n=2$ 开始令 $a(n)=M(n)$，遇到首个不存在此类指标的参数时，数列即停止。\n\n证明或否证 Hanna 的猜想：OEIS A395835 有无限多项。也就是说，每个 $n\\ge 2$ 都应存在首个严格为负的系数，且每段有限前缀均有定义。",
+      "title": "Hanna 的首个负系数指标数列无限性猜想（OEIS A395835）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-121355-E1D2-hanna-a395835-first-negative-coefficient-infinitude",
+  "review_scope": {
+    "boundary_cases": "Parameters zero and one are outside the term domain. Degree zero is included but its coefficient is one. A failure at two yields an empty domain, and any later first failure leaves only a finite prefix.",
+    "correspondence": {
+      "conclusion": "The set of indices n of defined terms is infinite. Since the domain starts at two and has no restart after a missing term, this is equivalent to existence of a first negative coefficient for each natural n at least two.",
+      "correspondence": "The Lean SeriesEquation, DefinedThrough and Term definitions express the equation, inclusive stopping prefix and natural least-degree readout with an integer cast. The top-level Set.Infinite takes the domain of that term predicate.",
+      "definitions": "The series is the unique integral formal solution of the displayed equation for n at least two. M(n) is the least degree with a strictly negative coefficient. The readout at n is M(n) when the whole prefix through n is available.",
+      "hypotheses": "The parameter n and coefficient degree m are natural, with n at least two. All coefficient arithmetic is integral and all series operations are formal. The constant coefficient one follows from the equation.",
+      "reviewer": "site-review-0OuFHVJQoS-8WxCA4I3aCe76jhG4eBvjK9im_Tc_Fiw",
+      "scope": "The registration covers A395835 infinite length. The companion coefficient and difference readouts, asymptotics, and the multiplicity of negative coefficients at a fixed parameter are outside this frozen target.",
+      "source_statement": "The primary text is Paul D. Hanna’s OEIS A395835, with revision 48 recorded in the archive. COMMENTS reads “Conjecture: this sequence is infinite.” NAME supplies the equation, first-negative readout and stopping rule, and OFFSET gives 2,1."
+    },
+    "dependencies": "The target imports Mathlib for formal series over ℤ, natural order and Set.Infinite. The later proof may cite the fixed TrureTuring result, whose statement unfolds to the frozen proposition after renaming the local definitions.",
+    "domains": "The variable X is the indeterminate of PowerSeries ℤ. The parameter, prefix endpoint and least degree are natural numbers, while coefficients and the displayed sequence readout are integers.",
+    "nonvacuity": "Hanna’s explicit n = 2 example yields M(2) = 3, while the series equation determines its formal coefficients recursively. Arbitrarily long defined prefixes still require negative-coefficient witnesses at each admissible parameter.",
+    "preparer": "site-publication-6fbca961eb683cdfc050cc2b791316fe2c5d5edd",
+    "reviewer": "site-review-0OuFHVJQoS-8WxCA4I3aCe76jhG4eBvjK9im_Tc_Fiw",
+    "source_sha256": "20eb8eddb1286955f445006a480935e7d3864d5ff370025149fdc11a882aa025",
+    "target_digest": "c8169aeeff6f273f1febdded32911f587a617d1cc9548976eec4ce61e02308d0"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Paul D. Hanna"
+    ],
+    "locator": "OEIS A395835, COMMENTS, first sentence: “Conjecture: this sequence is infinite.” NAME gives the defining equation and stopping rule, OFFSET is 2,1, and AUTHOR credits Paul D. Hanna, May 14 2026. Revision 48 is recorded in the TrureTuring archive.",
+    "path": "README.md",
+    "prior_credit": "Paul D. Hanna is credited in the OEIS author line dated May 14 2026. TrureTuring records the full formal resolution of the infinitude conjecture in D5.S3.Analytic.AlgebraicSeries.HannaA3958Infinitude.A395835.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4. The fixed module also establishes the equivalent infinitude assertions for the three companion readouts.",
+    "revision": "6fbca961eb683cdfc050cc2b791316fe2c5d5edd",
+    "sha256": "20eb8eddb1286955f445006a480935e7d3864d5ff370025149fdc11a882aa025"
+  },
+  "source_digest": "20eb8eddb1286955f445006a480935e7d3864d5ff370025149fdc11a882aa025",
+  "sources": {
+    "README.md": {
+      "sha256": "20eb8eddb1286955f445006a480935e7d3864d5ff370025149fdc11a882aa025"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef hannaA395835SeriesEquation (n : ℕ) (F : PowerSeries ℤ) : Prop :=\n  F = 1 + PowerSeries.X * F ^ 2 - PowerSeries.X ^ n * F ^ (2 * n)\n\ndef hannaA395835DefinedThrough (N : ℕ) : Prop :=\n  ∀ n : ℕ, 2 ≤ n → n ≤ N →\n    ∃ F : PowerSeries ℤ, hannaA395835SeriesEquation n F ∧\n      ∃ M : ℕ, (IsLeast {m : ℕ | PowerSeries.coeff m F < 0} M)\n\ndef hannaA395835Term (n : ℕ) (a : ℤ) : Prop :=\n  2 ≤ n ∧ hannaA395835DefinedThrough n ∧\n    ∃ (F : PowerSeries ℤ) (M : ℕ), hannaA395835SeriesEquation n F ∧\n      (IsLeast {m : ℕ | PowerSeries.coeff m F < 0} M) ∧ a = (M : ℤ)\n\ndef wishpool_target_prop : Prop :=\n  Set.Infinite {n : ℕ | ∃ a : ℤ, hannaA395835Term n a}\n",
+    "state": "preparing",
+    "target_digest": "c8169aeeff6f273f1febdded32911f587a617d1cc9548976eec4ce61e02308d0"
+  },
+  "target_id": "proposition"
+}
