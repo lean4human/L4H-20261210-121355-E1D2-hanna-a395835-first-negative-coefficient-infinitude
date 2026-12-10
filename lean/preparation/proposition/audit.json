@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At n = 2 both nonconstant summands have a positive power of X, as at every admitted parameter. The constant coefficient is consequently one.",
+      "clause": "formal-series",
+      "conclusion": "The equality has the source constant one, the positive X times F squared summand and the subtraction of X to n times F to 2n in that order.",
+      "definitions": "PowerSeries ℤ represents the integral formal series and PowerSeries.X represents its indeterminate. The final factor is raised to the natural exponent 2 * n.",
+      "dependencies": "Formal multiplication, natural powers and integral coefficients come from Mathlib. The frozen equation does not import the existing proof.",
+      "hypotheses": "The source range n at least two is imposed by the prefix and term predicates. This clause adds no hypothesis about analytic convergence.",
+      "nonvacuity": "The equation determines each coefficient from lower degrees for n at least two. The source even supplies the initial expansion at n = 2, and the fixed series_exists_unique declaration covers integral existence and uniqueness.",
+      "quantifiers": "For each natural parameter n at least two the statement concerns the series indexed by that parameter. The defining expression takes n and F as inputs.",
+      "scope_and_credit": "Hanna gives this defining equation in A395835 NAME and repeats it in FORMULA. The fixed upstream series equation agrees literally after the Lean identifier is changed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The degree domain includes zero. The defining equation forces its coefficient to be one, so any first negative degree is strictly positive.",
+      "clause": "first-negative",
+      "conclusion": "The selected coefficient is strictly negative, and every lower coefficient is nonnegative by leastness. An empty negative set cannot admit an IsLeast witness.",
+      "definitions": "PowerSeries.coeff extracts the integral coefficient at a natural degree. IsLeast gives membership in the negative set and a lower bound on every member.",
+      "dependencies": "This obligation uses the same F from the formal equation, the integer order for the coefficient, and the natural order for exponent minimality.",
+      "hypotheses": "The least index is required only for a series that satisfies the displayed equation, with n in the admissible range. The positivity of the constant term is a consequence of that equation.",
+      "nonvacuity": "The primary example at n = 2 has coefficients 1, 1, 1 and then −1 at degree 3, exhibiting an actual least witness and the strict sign.",
+      "quantifiers": "For an admitted n the witness M belongs to the natural numbers. Minimality compares it with every natural degree whose coefficient is negative.",
+      "scope_and_credit": "The phrase first power of x in Hanna’s NAME specifies an index, and the EXAMPLE confirms its strict sign and first occurrence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first parameter n = 2 has M = 3 and thus a = 3, which agrees with Hanna’s printed EXAMPLE and sequence offset.",
+      "clause": "index-readout",
+      "conclusion": "Once the required prefix exists, the only allowed output is the least negative coefficient’s degree, as an integer.",
+      "definitions": "The integer a is the cast of the natural exponent M. The signed coefficient is used to select M and does not serve as the output.",
+      "dependencies": "The readout depends on the defining series, least negative coefficient index, and the standard natural to integer cast.",
+      "hypotheses": "This witness clause also requires the same formal equation and is combined with the lower bound and inclusive prefix in the full term predicate.",
+      "nonvacuity": "The cast from naturals to integers preserves this value. Uniqueness of the formal series and of a least natural index make the readout unambiguous.",
+      "quantifiers": "At a single proposed parameter n the term predicate chooses a natural least degree M and equates the integral output to its cast.",
+      "scope_and_credit": "This is the A395835 readout attributed to Paul D. Hanna. A395836 and A395837 evaluate coefficients and have different term predicates.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prefix through two tests n = 2 itself. Below two the helper condition has an empty range, but Term excludes those endpoints separately.",
+      "clause": "stopping-prefix",
+      "conclusion": "If an earlier parameter fails, no endpoint at or above it satisfies the prefix. Hence the term predicate cannot restart after a missing term.",
+      "definitions": "DefinedThrough expresses the conjunction across all parameters in the inclusive prefix. Term explicitly requires DefinedThrough at its own parameter.",
+      "dependencies": "The prefix depends on the same formal equation and least-degree construction at each admissible n. It has no independent convergence requirement.",
+      "hypotheses": "The two bounds restrict the tested n and do not assume negative coefficients a priori. Term separately requires its endpoint to be at least two.",
+      "nonvacuity": "Initial terms exist in the examples, and a failed parameter would remove all later endpoints. The inclusive requirement therefore has genuine content.",
+      "quantifiers": "For an endpoint N the witness requirement holds for every natural n with 2 ≤ n ≤ N. The series and least index are chosen inside that quantifier.",
+      "scope_and_credit": "The stopping clause translates Hanna’s NAME sentence that there are no further terms if some n lacks such an M.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "If a failure occurs already at two the domain is empty. A first later failure bounds the domain strictly below it and therefore makes it finite.",
+      "clause": "infinite-defined-domain",
+      "conclusion": "An infinite subset of naturals is unbounded, so the prefix condition gives a first negative coefficient at every n at least two. Conversely, witnesses at all such n yield all endpoints from two and thus an infinite domain.",
+      "definitions": "The set consists of indices supporting terms of A395835. It is the initial segment imposed by the underlying stopping prefix and start at two.",
+      "dependencies": "This clause uses Term and the ordinary Mathlib predicate Set.Infinite. The cited upstream result proves the same proposition and does not enter the target as an assumption.",
+      "hypotheses": "Term supplies the restriction n at least two, the inclusive prefix and the coefficient witness. Infinitude imposes no condition on distinctness of the values.",
+      "nonvacuity": "The property requires arbitrarily large defined endpoints. A finite initial table cannot satisfy it, and the exact stopping rule makes an absent witness falsifiable at its parameter.",
+      "quantifiers": "Set.Infinite applies to natural indices n for which at least one integer a satisfies the full term predicate. The output witness is inside the set predicate.",
+      "scope_and_credit": "The conjecture comes from Hanna’s A395835 COMMENTS. The fixed TrureTuring declaration A395835.result supplies the affirmative proof, with no claim about growth or infinitely many distinct outputs.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "749ca38c6f6cbe3945e22f527a5637732039cec186f6d2b742e60ea68d94c43a",
+  "repository": "lean4human/L4H-20261210-121355-E1D2-hanna-a395835-first-negative-coefficient-infinitude",
+  "reviewer_operation": "site-review-0OuFHVJQoS-8WxCA4I3aCe76jhG4eBvjK9im_Tc_Fiw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The review accounts for the source’s NAME, OFFSET and the complete COMMENTS conjecture. The displayed formal equation and least negative degree match the source, the index readout and stopping prefix preserve exactly which terms exist, and the target places infinitude on that domain. The author’s examples check the lower boundary and the interpretation of first negative degree. The other FORMULA and EXAMPLE entries describe companion readouts and computations, and the PROG growth heuristic poses no separate precise conjecture in A395835. The frozen README excerpts and Target.lean fragments below cover every mathematical obligation for this conjecture.",
+  "source_digest": "20eb8eddb1286955f445006a480935e7d3864d5ff370025149fdc11a882aa025",
+  "target_id": "proposition"
+}
